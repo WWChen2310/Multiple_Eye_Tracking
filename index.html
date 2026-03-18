@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>多人凝視點追蹤 v2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>多人凝視點追蹤</h1>
+      <div id="status" class="status loading">正在載入模型...</div>
+    </header>
+
+    <div id="video-container">
+      <video id="webcam" autoplay muted playsinline></video>
+      <canvas id="overlay"></canvas>
+
+      <!-- Calibration overlay -->
+      <div id="calib-overlay" class="hidden">
+        <div id="calib-target" class="calib-dot"></div>
+        <div id="calib-msg">請注視圓點，然後按空白鍵或點擊圓點</div>
+        <div id="calib-progress">0 / 9</div>
+      </div>
+
+      <div id="info-panel">
+        <span id="face-count">偵測到 0 人</span>
+        <span id="fps-counter">-- FPS</span>
+        <span id="calib-status">未校準</span>
+      </div>
+    </div>
+
+    <div id="controls">
+      <button id="btn-calibrate" disabled>🎯 校準（9 點）</button>
+      <button id="btn-reset-calib" disabled>清除校準</button>
+      <label>
+        頭部 / 眼球 權重
+        <input type="range" id="head-weight-slider" min="0" max="100" value="60" />
+        <span id="head-weight-value">60%</span>
+      </label>
+      <label>
+        平滑強度
+        <input type="range" id="smooth-slider" min="0" max="95" value="70" />
+        <span id="smooth-value">70%</span>
+      </label>
+      <label class="toggle-label">
+        <input type="checkbox" id="show-debug" />
+        顯示除錯資訊
+      </label>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
